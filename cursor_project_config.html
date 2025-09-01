@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursor IDE Project Configuration - Complete Setup</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background: #f8fafc;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #1a202c;
+            text-align: center;
+            border-bottom: 3px solid #7c3aed;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #7c3aed;
+            border-left: 4px solid #7c3aed;
+            padding-left: 20px;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #2d3748;
+            margin-top: 30px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        h4 {
+            color: #4a5568;
+            margin-top: 25px;
+        }
+        .config-section {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        .file-content {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        .explanation {
+            background: #edf2f7;
+            border-left: 4px solid #4299e1;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .demo-tip {
+            background: #fef5e7;
+            border-left: 4px solid #ed8936;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .exercise-box {
+            background: #fff5f5;
+            border: 2px solid #fc8181;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .filename {
+            background: #4a5568;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px 4px 0 0;
+            margin: 15px 0 0 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-weight: bold;
+        }
+        .toc {
+            background: #f0fff4;
+            border: 1px solid #68d391;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .toc li {
+            padding: 5px 0;
+        }
+        .toc a {
+            color: #38a169;
+            text-decoration: none;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        .warning {
+            background: #fff5f5;
+            border-left: 4px solid #f56565;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .tips {
+            background: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+            padding: 15px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cursor IDE Project Configuration - Complete Setup</h1>
+        
+        <div class="toc">
+            <h3>Configuration Files</h3>
+            <ul>
+                <li><a href="#cursor-rules">1. .cursor-rules (Project Rules)</a></li>
+                <li><a href="#cursorignore">2. .cursorignore File</a></li>
+                <li><a href="#user-rules">3. User Rules Configuration</a></li>
+                <li><a href="#docs-folder">4. Docs Folder Structure</a></li>
+                <li><a href="#readme">5. README.md</a></li>
+                <li><a href="#api-docs">6. API Documentation</a></li>
+                <li><a href="#training-tips">7. Training Integration Tips</a></li>
+            </ul>
+        </div>
+
+        <div class="config-section" id="cursor-rules">
+            <h2>1. .cursor-rules (Project Rules)</h2>
+            
+            <div class="explanation">
+                <p><strong>Purpose:</strong> Project-specific rules that guide Cursor's AI behavior for this specific codebase. These rules ensure consistent code generation and suggestions that match your project's patterns and standards.</p>
+            </div>
+            
+            <div class="filename">.cursor-rules</div>
+            <div class="file-content"># TaskManagerDemo - Cursor AI Rules
+# These rules guide AI behavior for this C# task management project
+
+## Code Style & Standards
+
+### C# Coding Conventions
+- Use PascalCase for class names, method names, and public properties
+- Use camelCase for private fields, local variables, and parameters
+- Use meaningful, descriptive names that clearly indicate purpose
+- Prefer explicit types over var unless type is obvious from right side
+- Always use braces for control structures, even single-line statements
+- Place opening braces on new lines (Allman style)
+- Use string interpolation ($"") instead of String.Format or concatenation
+- Prefer readonly fields over const for reference types
+
+### Architecture Patterns
+- Follow Repository Pattern for data access
+- Use Dependency Injection for all services
+- Implement Interface Segregation - create focused, single-purpose interfaces
+- Use async/await for all I/O operations
+- Apply SOLID principles throughout the codebase
+- Use DTOs for data transfer between layers
+- Implement proper separation of concerns
+
+### Error Handling
+- Always use try-catch blocks for external operations (file I/O, network calls)
+- Create custom exceptions for business logic errors
+- Include meaningful error messages with context
+- Log errors with appropriate severity levels
+- Never swallow exceptions without logging
+- Use ArgumentNullException for null parameter validation
+- Validate input parameters at public method entry points
+
+### Testing Standards
+- Write unit tests for all public methods
+- Use AAA pattern (Arrange, Act, Assert) in tests
+- Mock external dependencies using Moq
+- Use descriptive test method names that explain the scenario
+- Include both positive and negative test cases
+- Test edge cases and boundary conditions
+- Aim for high code coverage but focus on meaningful tests
+
+### Performance Considerations
+- Use async/await for database and file operations
+- Prefer LINQ methods over loops where performance is acceptable
+- Use StringBuilder for multiple string concatenations
+- Implement proper disposing of resources (using statements)
+- Cache frequently accessed, rarely changed data
+- Use pagination for large data sets
+- Profile performance-critical sections
+
+### Documentation
+- Add XML documentation comments for all public APIs
+- Include parameter descriptions and return value explanations
+- Document any non-obvious business logic
+- Maintain up-to-date README with setup instructions
+- Document any external dependencies or configuration requirements
+
+## Project-Specific Rules
+
+### Domain Models
+- All entity classes should have an Id property of type int
+- Include Created and Modified timestamp properties where appropriate
+- Use data annotations for validation rules
+- Implement IEquatable&lt;T&gt; for value objects
+- Keep business logic in domain models, not in services
+
+### Services Layer
+- All services should have corresponding interfaces
+- Implement proper validation before business operations
+- Return domain objects, not DTOs, from business services
+- Use cancellation tokens for async operations
+- Implement proper transaction handling for multi-step operations
+
+### Data Access
+- Use Entity Framework Core for data persistence
+- Implement repository interfaces for testability
+- Use migrations for database schema changes
+- Never expose IQueryable outside of repositories
+- Implement proper connection string management
+
+### API Layer (when applicable)
+- Follow RESTful conventions for endpoint naming
+- Use proper HTTP status codes
+- Implement proper request/response models
+- Add comprehensive input validation
+- Include OpenAPI/Swagger documentation
+- Implement proper CORS configuration
+
+### Configuration
+- Use strongly-typed configuration classes
+- Validate configuration on startup
+- Never hardcode connection strings or API keys
+- Use environment-specific configuration files
+- Implement proper secrets management
+
+## AI Assistance Preferences
+
+### Code Generation
+- Generate complete, production-ready code, not just stubs
+- Include proper error handling in generated methods
+- Add appropriate unit tests when creating new classes
+- Follow the existing project structure and naming conventions
+- Include necessary using statements
+
+### Refactoring Suggestions
+- Suggest SOLID principle improvements
+- Recommend performance optimizations where applicable
+- Identify potential security issues
+- Suggest better error handling strategies
+- Recommend appropriate design patterns
+
+### Documentation Generation
+- Generate comprehensive XML documentation
+- Create clear, actionable commit messages
+- Write helpful code comments for complex logic
+- Generate user-friendly API documentation
+
+## File Organization
+- Place models in Models/ folder
+- Put service interfaces in Services/Interfaces/
+- Place implementations in Services/
+- Keep data access in Data/ or Repositories/ folder
+- Store utilities in Utils/ folder
+- Place tests in separate test project with parallel structure</div>
+            
+            <div class="demo-tip">
+                <h4>Training Demo Points:</h4>
+                <ul>
+                    <li>Show how Cursor respects these rules when generating code</li>
+                    <li>Demonstrate before/after code generation with and without rules</li>
+                    <li>Explain how rules improve consistency across team members</li>
+                    <li>Show how to iterate and improve rules based on project needs</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="config-section" id="cursorignore">
+            <h2>2. .cursorignore File</h2>
+            
+            <div class="explanation">
+                <p><strong>Purpose:</strong> Tells Cursor which files and folders to exclude from indexing and AI context. This improves performance and prevents AI from getting confused by generated files, binaries, or sensitive data.</p>
+            </div>
+            
+            <div class="filename">.cursorignore</div>
+            <div class="file-content"># .cursorignore - Files and folders to exclude from Cursor AI context
+
+## Build Outputs
+bin/
+obj/
+out/
+publish/
+*.dll
+*.exe
+*.pdb
+*.cache
+
+## Package Management
+packages/
+node_modules/
+*.nupkg
+*.snupkg
+package-lock.json
+yarn.lock
+
+## IDE and Editor Files
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+.idea/
+*.user
+*.suo
+*.userprefs
+.DS_Store
+Thumbs.db
+
+## Logs and Temporary Files
+logs/
+*.log
+*.tmp
+*.temp
+*.pid
+*.seed
+*.pid.lock
+
+## Test Results and Coverage
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+.nyc_output/
+lcov.info
+
+## Database Files
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+
+## Configuration and Secrets (be careful - some config might be needed for context)
+appsettings.Development.json
+appsettings.Production.json
+secrets.json
+*.key
+*.pem
+*.pfx
+.env
+.env.local
+.env.production
+
+## Generated Documentation
+docs/generated/
+api-docs/
+*.generated.md
+
+## Large Data Files
+*.csv
+*.xlsx
+*.json
+data/
+uploads/
+downloads/
+
+## Framework Specific
+wwwroot/lib/
+ClientApp/node_modules/
+dist/
+*.min.js
+*.min.css
+
+## Backup Files
+*.backup
+*.bak
+*.orig
+
+## OS Generated Files
+.DS_Store?
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+## Version Control
+.git/
+.gitignore
+.gitattributes
+.svn/
+.hg/
+
+## Docker
+.dockerignore
+Dockerfile
+docker-compose.yml
+docker-compose.override.yml
+
+## CI/CD
+.github/
+.gitlab-ci.yml
+azure-pipelines.yml
+Jenkinsfile
+
+## Large or Binary Documentation
+*.pdf
+*.docx
+*.pptx
+images/
+screenshots/
+
+## Third-party Libraries (if vendored)
+vendors/
+third-party/
+external/
+
+# Project Specific Excludes
+# Add any project-specific files that shouldn't be in AI context
+migration-scripts/
+legacy-code/
+archive/</div>
+            
+            <div class="demo-tip">
+                <h4>Training Demo Points:</h4>
+                <ul>
+                    <li>Show performance difference with/without .cursorignore</li>
+                    <li>Explain security considerations (excluding sensitive config files)</li>
+                    <li>Demonstrate how excluding build outputs improves AI suggestions</li>
+                    <li>Show @codebase queries before and after setting up ignore rules</li>
+                </ul>
+            </div>
+            
+            <div class="warning">
+                <h4>Important Considerations:</h4>
+                <ul>
+                    <li><strong>Balance:</strong> Don't exclude too much - AI needs context to be helpful</li>
+                    <li><strong>Config Files:</strong> Some configuration might be needed for AI to understand project setup</li>
+                    <li><strong>Documentation:</strong> Consider whether to exclude or include docs in AI context</li>
+                    <li><strong>Team Agreement:</strong> Ensure team agrees on what should be excluded</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="config-section" id="user-rules">
+            <h2>3. User Rules Configuration</h2>
+            
+            <div class="explanation">
+                <p><strong>Purpose:</strong> User-level rules that apply across all projects. These represent your personal coding preferences and standards that you want Cursor to follow regardless of the specific project.</p>
+            </div>
+            
+            <div class="demo-tip">
+                <h4>How to Set User Rules:</h4>
+                <ol>
+                    <li>Open Cursor Settings (Ctrl+, or Cmd+,)</li>
+                    <li>Search for "Cursor Rules" or navigate to Extensions → Cursor</li>
+                    <li>Find "User Rules" section</li>
+                    <li>Add your personal coding preferences</li>
+                </ol>
+            </div>
+            
+            <div class="filename">User Rules (Settings → Cursor → User Rules)</div>
+            <div class="file-content"># Personal Coding Standards - User Rules
+# These rules apply to ALL projects I work on
+
+## General Programming Principles
+- Always prioritize code readability over cleverness
+- Write code as if the person maintaining it is a violent psychopath who knows where you live
+- Use meaningful variable and method names - prefer longer, descriptive names over short abbreviations
+- Keep methods small and focused on a single responsibility
+- Add comments to explain WHY, not WHAT the code does
+- Prefer composition over inheritance
+- Use early returns to reduce nesting levels
+
+## C# Specific Preferences
+- Always use 'var' when the type is obvious from the right side of assignment
+- Use string interpolation ($"") instead of String.Format or concatenation
+- Prefer LINQ methods over traditional loops for data manipulation
+- Always use ConfigureAwait(false) in library code
+- Use nullable reference types and handle null cases explicitly
+- Prefer readonly properties over public fields
+- Use expression-bodied members for simple properties and methods
+
+## Error Handling Philosophy
+- Fail fast - validate inputs early and throw meaningful exceptions
+- Log errors with sufficient context for troubleshooting
+- Never catch and ignore exceptions without good reason and documentation
+- Use specific exception types rather than generic Exception
+- Include inner exceptions when re-throwing for better stack traces
+
+## Testing Approach
+- Write tests first when possible (TDD approach)
+- Test behavior, not implementation details
+- Use descriptive test names that explain the scenario being tested
+- One assertion per test method when possible
+- Mock only direct dependencies, not the system under test
+
+## Documentation Standards
+- Add XML documentation for all public APIs
+- Keep README files current and useful
+- Document any non-obvious business rules or algorithms
+- Include examples in documentation when helpful
+- Write commit messages in present tense and explain the why, not just what
+
+## Performance Mindset
+- Profile before optimizing - don't guess at bottlenecks
+- Use async/await for I/O bound operations
+- Be mindful of memory allocations in hot paths
+- Cache expensive operations when appropriate
+- Use StringBuilder for multiple string concatenations
+
+## Security Awareness
+- Never hardcode secrets or connection strings
+- Validate all inputs from external sources
+- Use parameterized queries to prevent SQL injection
+- Be cautious with serialization/deserialization
+- Follow principle of least privilege
+
+## Code Organization Preferences
+- Group related functionality together in the same file/namespace
+- Keep classes focused and cohesive
+- Use folders to organize related files
+- Follow consistent naming conventions within a project
+- Separate concerns - don't mix business logic with presentation logic
+
+## AI Assistance Preferences
+- Generate complete implementations, not just method stubs
+- Include error handling in generated code
+- Add unit tests when creating new classes or methods
+- Suggest refactoring opportunities when appropriate
+- Explain complex algorithms or patterns being used
+- Prefer established patterns over novel approaches unless there's clear benefit</div>
+            
+            <div class="explanation">
+                <h4>User vs Project Rules:</h4>
+                <ul>
+                    <li><strong>User Rules:</strong> Your personal preferences that apply everywhere</li>
+                    <li><strong>Project Rules:</strong> Team agreements and project-specific standards</li>
+                    <li><strong>Precedence:</strong> Project rules typically override user rules for team consistency</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="config-section" id="docs-folder">
+            <h2>4. Docs Folder Structure</h2>
+            
+            <div class="explanation">
+                <p><strong>Purpose:</strong> Well-organized documentation that Cursor can reference using @docs to provide context-aware help and generate consistent code.</p>
+            </div>
+            
+            <div class="filename">docs/ Folder Structure</div>
+            <div class="file-content">docs/
+├── README.md                      # Main project documentation
+├── architecture/
+│   ├── overview.md               # High-level architecture
+│   ├── domain-model.md           # Domain entities and relationships
+│   ├── data-flow.md              # How data moves through the system
+│   └── decisions/                # Architecture Decision Records (ADRs)
+│       ├── 001-repository-pattern.md
+│       ├── 002-dependency-injection.md
+│       └── 003-async-patterns.md
+├── api/
+│   ├── endpoints.md              # API endpoint documentation
+│   ├── request-response.md       # Request/response formats
+│   ├── authentication.md        # Auth requirements
+│   └── error-codes.md           # Standard error responses
+├── development/
+│   ├── setup.md                 # Local development setup
+│   ├── coding-standards.md      # Team coding conventions
+│   ├── testing-strategy.md      # Testing approach and standards
+│   ├── deployment.md            # Deployment procedures
+│   └── troubleshooting.md       # Common issues and solutions
+├── database/
+│   ├── schema.md                # Database schema documentation
+│   ├── migrations.md            # Migration strategy
+│   └── seed-data.md            # Test data and setup
+├── user-guides/
+│   ├── getting-started.md       # User onboarding
+│   ├── features.md              # Feature documentation
+│   └── faq.md                  # Frequently asked questions
+└── templates/
+    ├── pull-request.md          # PR template
+    ├── bug-report.md           # Issue template
+    └── feature-request.md      # Feature request template</div>
+        </div>
+
+        <div class="config-section" id="readme">
+            <h2>5. README.md</h2>
+            
+            <div class="filename">README.md</div>
+            <div class="file-content"># Task Manager Demo - Cursor IDE Training Project
+
+## Overview
+
+A comprehensive C# task management system designed to demonstrate Cursor IDE's AI-powered development features. This project showcases modern .NET development practices, clean architecture principles, and enterprise-ready patterns.
+
+## Features
+
+- **Task Management**: Create, update, delete, and track tasks
+- **User Management**: User authentication and authorization
+- **Project Organization**: Group tasks into projects
+- **Notifications**: Email and in-app notifications
+- **Reporting**: Task completion analytics and reports
+- **API Integration**: RESTful API for external integrations
+
+## Architecture
+
+This project follows Clean Architecture principles with clear separation of concerns:
+
+```
+src/
+├── TaskManager.Domain/          # Business entities and rules
+├── TaskManager.Application/     # Use cases and application logic  
+├── TaskManager.Infrastructure/  # Data access and external services
+├── TaskManager.Api/            # REST API and presentation layer
+└── TaskManager.Console/        # Console application entry point
+```
+
+## Technology Stack
+
+- **.NET 8**: Latest LTS version of .NET
+- **Entity Framework Core**: Object-relational mapping
+- **ASP.NET Core**: Web API framework
+- **xUnit**: Unit testing framework
+- **Moq**: Mocking framework for tests
+- **FluentAssertions**: Assertion library
+- **Serilog**: Structured logging
+- **AutoMapper**: Object-to-object mapping
+- **MediatR**: Mediator pattern implementation
+
+## Quick Start
+
+### Prerequisites
+
+- .NET 8 SDK
+- SQL Server or SQL Server Express
+- Visual Studio 2022 or Cursor IDE
+
+### Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone &lt;repository-url&gt;
+   cd TaskManagerDemo
+   ```
+
+2. **Restore packages**
+   ```bash
+   dotnet restore
+   ```
+
+3. **Update database connection string**
+   ```bash
+   # Edit appsettings.json in TaskManager.Api project
+   "ConnectionStrings": {
+     "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=TaskManagerDb;Trusted_Connection=true"
+   }
+   ```
+
+4. **Run database migrations**
+   ```bash
+   dotnet ef database update --project TaskManager.Infrastructure --startup-project TaskManager.Api
+   ```
+
+5. **Run the application**
+   ```bash
+   dotnet run --project TaskManager.Api
+   ```
+
+6. **Access Swagger UI**
+   ```
+   https://localhost:5001/swagger
+   ```
+
+## Development Guidelines
+
+### Code Style
+
+- Follow Microsoft C# coding conventions
+- Use meaningful, descriptive names
+- Keep methods small and focused
+- Add XML documentation for public APIs
+- Write unit tests for business logic
+
+### Git Workflow
+
+- Create feature branches from `main`
+- Use conventional commit messages
+- Open pull requests for code review
+- Ensure all tests pass before merging
+
+### Testing Strategy
+
+- **Unit Tests**: Test business logic in isolation
+- **Integration Tests**: Test data access and external services  
+- **API Tests**: Test HTTP endpoints end-to-end
+- **Performance Tests**: Verify performance requirements
+
+## Cursor IDE Integration
+
+This project is optimized for Cursor IDE development:
+
+### Configuration Files
+- `.cursor-rules`: Project-specific AI guidance
+- `.cursorignore`: Files excluded from AI context
+- `docs/`: Comprehensive documentation for @docs references
+
+### Recommended Cursor Features
+- **Tab Completion**: Intelligent code suggestions
+- **Ctrl+K**: Inline code editing and refactoring
+- **@codebase**: Ask questions about the entire project
+- **@docs**: Reference project documentation
+- **Composer**: Multi-file editing for large changes
+
+### Example Cursor Prompts
+
+```
+# Architecture questions
+@codebase How is dependency injection configured in this project?
+@docs What are the coding standards for this project?
+
+# Feature development
+Add a new priority system to tasks with High, Medium, Low options
+Create a notification service for task due date reminders
+
+# Code improvement
+@TaskService.cs Add input validation and error handling to all methods
+Refactor this method to use async/await pattern
+```
+
+## Project Structure
+
+### Domain Layer (`TaskManager.Domain`)
+- **Entities**: Core business objects (Task, User, Project)
+- **Value Objects**: Immutable objects with no identity
+- **Interfaces**: Contracts for repositories and services
+- **Specifications**: Business rules and validation logic
+
+### Application Layer (`TaskManager.Application`)
+- **Use Cases**: Application-specific business operations
+- **DTOs**: Data transfer objects for API communication
+- **Mappers**: Object mapping configurations
+- **Validators**: Input validation logic
+
+### Infrastructure Layer (`TaskManager.Infrastructure`)
+- **Repositories**: Data access implementations
+- **Services**: External service integrations
+- **Configurations**: Entity Framework configurations
+- **Migrations**: Database schema changes
+
+### API Layer (`TaskManager.Api`)
+- **Controllers**: HTTP endpoint handlers
+- **Middleware**: Cross-cutting concerns
+- **Filters**: Request/response processing
+- **Configuration**: Application startup logic
+
+## API Documentation
+
+### Authentication
+All endpoints except `/auth/login` and `/auth/register` require JWT authentication.
+
+```bash
+# Login to get JWT token
+POST /api/auth/login
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+# Use token in Authorization header
+Authorization: Bearer &lt;jwt-token&gt;
+```
+
+### Main Endpoints
+
+- `GET /api/tasks` - List user's tasks
+- `POST /api/tasks` - Create new task
+- `PUT /api/tasks/{id}` - Update task
+- `DELETE /api/tasks/{id}` - Delete task
+- `GET /api/projects` - List user's projects
+- `POST /api/projects` - Create new project
+
+## Testing
+
+### Run all tests
+```bash
+dotnet test
+```
+
+### Run with coverage
+```bash
+dotnet test --collect:"XPlat Code Coverage"
+```
+
+### Test Categories
+- **Unit**: Fast, isolated tests of business logic
+- **Integration**: Tests with database and external services
+- **Api**: End-to-end HTTP API tests
+
+## Deployment
+
+### Local Development
+```bash
+dotnet run --project TaskManager.Api
+```
+
+### Production Build
+```bash
+dotnet publish --configuration Release --output ./publish
+```
+
+### Docker Support
+```bash
+docker build -t taskmanager .
+docker run -p 5000:80 taskmanager
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests for new functionality
+5. Ensure all tests pass
+6. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Support
+
+For questions and support:
+- Check the [FAQ](docs/user-guides/faq.md)
+- Review [troubleshooting guide](docs/development/troubleshooting.md)
+- Open an issue on GitHub
+- Contact the development team
+
+## Acknowledgments
+
+- Built for Cursor IDE training and demonstration
+- Follows Clean Architecture principles by Robert C. Martin
+- Uses patterns and practices from the .NET community</div>
+        </div>
+
+        <div class="config-section" id="api-docs">
+            <h2>6. API Documentation</h2>
+            
+            <div class="filename">docs/api/endpoints.md</div>
+            <div class="file-content"># API Endpoints Documentation
+
+## Base URL
+```
+Development: https://localhost:5001/api
+Production: https://api.taskmanager.com/api
+```
+
+## Authentication
+
+### POST /auth/login
+Authenticate user and receive JWT token.
+
+**Request Body:**
+```json
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
+
+**Response:**
+```json
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "id": 1,
+    "email": "user@example.com",
+    "name": "John Doe"
+  }
+}
+```
+
+### POST /auth/register
+Register new user account.
+
+**Request Body:**
+```json
+{
+  "email": "newuser@example.com", 
+  "password": "securePassword123",
+  "name": "Jane Smith"
+}
+```
+
+## Tasks
+
+### GET /tasks
+Retrieve user's tasks with optional filtering.
+
+**Headers:**
+```
+Authorization: Bearer &lt;jwt-token&gt;
+```
+
+**Query Parameters:**
+- `status` (string): completed, pending, overdue
+- `projectId` (int): Filter by project
+- `priority` (string): high, medium, low
+- `page` (int): Page number (default: 1)
+- `pageSize` (int): Items per page (default: 10)
+
+**Response:**
+```json
+{
+  "data": [
+    {
+      "id": 1,
+      "title": "Implement user authentication",
+      "description": "Add JWT-based authentication system",
+      "isCompleted": false,
+      "priority": "high",
+      "dueDate": "2024-02-15T10:00:00Z",
+      "createdDate": "2024-02-01T09:00:00Z",
+      "projectId": 1,
+      "userId": 1
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "pageSize": 10,
+    "totalItems": 25,
+    "totalPages": 3
+  }
+}
+```
+
+### POST /tasks
+Create a new task.
+
+**Request Body:**
+```json
+{
+  "title": "Complete project documentation",
+  "description": "Write comprehensive API documentation",
+  "dueDate": "2024-02-20T17:00:00Z",
+  "priority": "medium",
+  "projectId": 1
+}
+```
+
+**Response:**
+```json
+{
+  "id": 2,
+  "title": "Complete project documentation",
+  "description": "Write comprehensive API documentation", 
+  "isCompleted": false,
+  "priority": "medium",
+  "dueDate": "2024-02-20T17:00:00Z",
+  "createdDate": "2024-02-10T14:30:00Z",
+  "projectId": 1,
+  "userId": 1
+}
+```
+
+### PUT /tasks/{id}
+Update existing task.
+
+### DELETE /tasks/{id}  
+Delete a task.
+
+## Projects
+
+### GET /projects
+List user's projects.
+
+### POST /projects
+Create new project.
+
+**Request Body:**
+```json
+{
+  "name": "Website Redesign",
+  "description": "Complete redesign of company website",
+  "deadline": "2024-03-31T23:59:59Z"
+}
+```
+
+## Users
+
+### GET /users/profile
+Get current user profile.
+
+### PUT /users/profile
+Update user profile.
+
+## Notifications
+
+### GET /notifications
+Get user notifications.
+
+### PUT /notifications/{id}/read
+Mark notification as read.
+
+## Error Responses
+
+All endpoints may return these error responses:
+
+### 400 Bad Request
+```json
+{
+  "error": "ValidationError",
+  "message": "Invalid request data",
+  "details": {
+    "title": ["Title is required"],
+    "dueDate": ["Due date must be in the future"]
+  }
+}
+```
+
+### 401 Unauthorized
+```json
+{
+  "error": "Unauthorized", 
+  "message": "Invalid or expired token"
+}
+```
+
+### 404 Not Found
+```json
+{
+  "error": "NotFound",
+  "message": "Task with ID 123 not found"
+}
+```
+
+### 500 Internal Server Error
+```json
+{
+  "error": "InternalServerError",
+  "message": "An unexpected error occurred",
+  "requestId": "12345-67890-abcde"
+}
+```
+
+## Rate Limiting
+
+API requests are limited to:
+- **Authenticated users**: 1000 requests per hour
+- **Unauthenticated**: 100 requests per hour
+
+Rate limit headers are included in responses:
+```
+X-RateLimit-Limit: 1000
+X-RateLimit-Remaining: 999
+X-RateLimit-Reset: 1643723400
+```
+
+## Versioning
+
+API version is specified in the URL path:
+- Current version: `/api/v1/`
+- Supported versions: v1
+
+## Pagination
+
+List endpoints support pagination:
+- Default page size: 10
+- Maximum page size: 100
+- Use `page` and `pageSize` query parameters
+
+## Sorting
+
+List endpoints support sorting with `sortBy` and `sortOrder` parameters:
+```
+GET /api/tasks?sortBy=dueDate&sortOrder=asc
+```
+
+Available sort fields:
+- Tasks: `title`, `dueDate`, `createdDate`, `priority`
+- Projects: `name`, `deadline`, `createdDate`</div>
+            
+            <div class="filename">docs/api/authentication.md</div>
+            <div class="file-content"># Authentication Guide
+
+## Overview
+
+The Task Manager API uses JSON Web Tokens (JWT) for authentication. After successful login, you'll receive a token that must be included in subsequent requests.
+
+## Authentication Flow
+
+1. **Register** a new account or **Login** with existing credentials
+2. Receive JWT token in response
+3. Include token in `Authorization` header for protected endpoints
+4. Token expires after 24 hours - refresh or re-authenticate as needed
+
+## Implementation Examples
+
+### C# HttpClient
+```csharp
+var client = new HttpClient();
+client.DefaultRequestHeaders.Authorization = 
+    new AuthenticationHeaderValue("Bearer", token);
+
+var response = await client.GetAsync("https://api.taskmanager.com/api/tasks");
+```
+
+### JavaScript Fetch
+```javascript
+const response = await fetch('/api/tasks', {
+  headers: {
+    'Authorization': `Bearer ${token}`,
+    'Content-Type': 'application/json'
+  }
+});
+```
+
+### curl
+```bash
+curl -H "Authorization: Bearer your-jwt-token" \
+     https://api.taskmanager.com/api/tasks
+```
+
+## Token Structure
+
+JWT tokens contain:
+- **User ID**: Identifies the authenticated user
+- **Email**: User's email address
+- **Roles**: User permissions (Admin, User, etc.)
+- **Expiration**: Token expiry timestamp
+
+## Security Considerations
+
+- Store tokens securely (never in localStorage for sensitive apps)
+- Use HTTPS for all API communications
+- Implement token refresh before expiration
+- Clear tokens on logout
+- Validate tokens server-side for every request
+
+## Error Handling
+
+### Token Expired (401)
+```json
+{
+  "error": "TokenExpired",
+  "message": "JWT token has expired"
+}
+```
+
+### Invalid Token (401)
+```json
+{
+  "error": "InvalidToken", 
+  "message": "JWT token is invalid or malformed"
+}
+```
+
+### Missing Token (401)
+```json
+{
+  "error": "MissingAuthorization",
+  "message": "Authorization header is required"
+}
+```</div>
+        </div>
+
+        <div class="config-section" id="training-tips">
+            <h2>7. Training Integration Tips</h2>
+            
+            <div class="tips">
+                <h3>How to Use These Configuration Files in Training</h3>
+                
+                <h4>1. Setup Phase (5 minutes)</h4>
+                <ul>
+                    <li>Show participants how to create each configuration file</li>
+                    <li>Explain the purpose and benefits of each file</li>
+                    <li>Demonstrate the folder structure setup</li>
+                </ul>
+                
+                <h4>2. .cursor-rules Demo (10 minutes)</h4>
+                <ul>
+                    <li><strong>Before/After Comparison:</strong> Generate code without rules, then with rules</li>
+                    <li><strong>Consistency Demo:</strong> Show how multiple team members get similar code</li>
+                    <li><strong>Customization:</strong> Modify rules and show immediate impact</li>
+                </ul>
+                
+                <h4>3. .cursorignore Impact (5 minutes)</h4>
+                <ul>
+                    <li><strong>Performance:</strong> Time @codebase queries before/after ignore setup</li>
+                    <li><strong>Relevance:</strong> Show how excluding build files improves AI suggestions</li>
+                    <li><strong>Security:</strong> Demonstrate excluding sensitive configuration files</li>
+                </ul>
+                
+                <h4>4. @docs Integration (10 minutes)</h4>
+                <ul>
+                    <li><strong>Context Queries:</strong> "@docs What are the coding standards?"</li>
+                    <li><strong>API Questions:</strong> "@docs How do I authenticate with the API?"</li>
+                    <li><strong>Architecture Help:</strong> "@docs What's the project structure?"</li>
+                </ul>
+            </div>
+            
+            <div class="exercise-box">
+                <h4>Hands-on Exercise: Configuration Setup</h4>
+                <ol>
+                    <li><strong>Create .cursor-rules file</strong> with team's coding standards</li>
+                    <li><strong>Setup .cursorignore</strong> appropriate for their project type</li>
+                    <li><strong>Create docs/ folder</strong> with basic project documentation</li>
+                    <li><strong>Test configuration</strong> by asking @codebase and @docs questions</li>
+                    <li><strong>Generate code</strong> and verify it follows the established rules</li>
+                </ol>
+            </div>
+            
+            <div class="demo-tip">
+                <h4>Advanced Training Scenarios</h4>
+                
+                <h5>Scenario 1: Team Onboarding</h5>
+                <p><strong>Setup:</strong> New team member joins with different coding preferences</p>
+                <p><strong>Demo:</strong> Show how project rules override user rules for consistency</p>
+                <p><strong>Learning:</strong> Team standards vs personal preferences</p>
+                
+                <h5>Scenario 2: Legacy Codebase</h5>
+                <p><strong>Setup:</strong> Existing project with inconsistent code style</p>
+                <p><strong>Demo:</strong> Create rules that gradually improve code quality</p>
+                <p><strong>Learning:</strong> Using AI to modernize legacy code</p>
+                
+                <h5>Scenario 3: Multi-Project Solution</h5>
+                <p><strong>Setup:</strong> Solution with multiple projects (API, Web, Mobile)</p>
+                <p><strong>Demo:</strong> Different .cursor-rules for different project types</p>
+                <p><strong>Learning:</strong> Context-specific AI guidance</p>
+            </div>
+            
+            <div class="warning">
+                <h4>Common Pitfalls to Address</h4>
+                <ul>
+                    <li><strong>Over-specification:</strong> Too many rules can limit AI creativity</li>
+                    <li><strong>Conflicting Rules:</strong> User and project rules that contradict each other</li>
+                    <li><strong>Outdated Documentation:</strong> Docs that don't match current codebase</li>
+                    <li><strong>Excessive Ignoring:</strong> .cursorignore that excludes too much context</li>
+                    <li><strong>Security Leaks:</strong> Accidentally including sensitive files in AI context</li>
+                </ul>
+            </div>
+            
+            <div class="tips">
+                <h4>Best Practices to Teach</h4>
+                <ul>
+                    <li><strong>Start Simple:</strong> Begin with basic rules and expand gradually</li>
+                    <li><strong>Team Collaboration:</strong> Involve team in creating project rules</li>
+                    <li><strong>Regular Updates:</strong> Review and update rules as project evolves</li>
+                    <li><strong>Documentation First:</strong> Good docs improve AI suggestions dramatically</li>
+                    <li><strong>Test Impact:</strong> Verify that rules produce desired behavior</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="config-section">
+            <h2>8. Sample Architecture Decision Records (ADRs)</h2>
+            
+            <div class="filename">docs/architecture/decisions/001-repository-pattern.md</div>
+            <div class="file-content"># ADR-001: Repository Pattern Implementation
+
+## Status
+Accepted
+
+## Context
+We need to abstract data access logic to enable unit testing, support multiple data sources, and maintain clean separation between business logic and data persistence.
+
+## Decision
+Implement Repository Pattern with the following characteristics:
+- Generic repository interface for common operations
+- Specific repository interfaces for entity-specific operations  
+- Repository implementations using Entity Framework Core
+- Unit of Work pattern for transaction management
+
+## Consequences
+**Positive:**
+- Testable business logic through mocking
+- Consistent data access patterns
+- Easy to switch data sources
+- Clear separation of concerns
+
+**Negative:**  
+- Additional abstraction layer
+- More interfaces to maintain
+- Potential performance overhead
+
+## Implementation
+```csharp
+public interface IRepository&lt;T&gt; where T : class
+{
+    Task&lt;T&gt; GetByIdAsync(int id);
+    Task&lt;IEnumerable&lt;T&gt;&gt; GetAllAsync();
+    Task&lt;T&gt; AddAsync(T entity);
+    Task UpdateAsync(T entity);
+    Task DeleteAsync(int id);
+}
+
+public interface ITaskRepository : IRepository&lt;Task&gt;
+{
+    Task&lt;IEnumerable&lt;Task&gt;&gt; GetTasksByUserIdAsync(int userId);
+    Task&lt;IEnumerable&lt;Task&gt;&gt; GetOverdueTasksAsync();
+}
+```</div>
+            
+            <div class="filename">docs/architecture/decisions/002-dependency-injection.md</div>
+            <div class="file-content"># ADR-002: Dependency Injection Container
+
+## Status
+Accepted
+
+## Context
+Application needs to manage dependencies between components, enable testability, and support configuration-based object creation.
+
+## Decision
+Use Microsoft.Extensions.DependencyInjection as the IoC container with:
+- Constructor injection as primary pattern
+- Service lifetimes: Singleton, Scoped, Transient
+- Interface-based registration
+- Configuration in Program.cs
+
+## Consequences  
+**Positive:**
+- Loose coupling between components
+- Easy unit testing with mock dependencies
+- Centralized dependency configuration
+- Built-in ASP.NET Core integration
+
+**Negative:**
+- Runtime dependency resolution failures
+- Learning curve for dependency lifetimes
+- Potential circular dependency issues
+
+## Implementation
+```csharp
+// Program.cs
+builder.Services.AddScoped&lt;ITaskRepository, TaskRepository&gt;();
+builder.Services.AddScoped&lt;ITaskService, TaskService&gt;();
+builder.Services.AddSingleton&lt;IConfiguration&gt;(Configuration);
+```</div>
+        </div>
+
+        <div class="config-section">
+            <h2>9. Quick Reference Cards</h2>
+            
+            <div class="filename">Cursor Configuration Quick Reference</div>
+            <div class="file-content">## Essential Cursor Configuration Files
+
+### .cursor-rules
+**Purpose:** Project-specific AI guidance
+**Location:** Project root directory  
+**Key Sections:**
+- Code style preferences
+- Architecture patterns
+- Error handling standards
+- Documentation requirements
+
+### .cursorignore  
+**Purpose:** Exclude files from AI context
+**Location:** Project root directory
+**Common Excludes:**
+- Build outputs (bin/, obj/)
+- Package files (node_modules/, packages/)
+- IDE files (.vs/, .vscode/)
+- Sensitive configs (appsettings.Production.json)
+
+### User Rules
+**Purpose:** Personal coding preferences
+**Location:** Cursor Settings → User Rules  
+**Applies To:** All projects globally
+**Examples:**
+- Preferred coding patterns
+- Error handling philosophy
+- Documentation standards
+
+### docs/ Folder
+**Purpose:** Project documentation for @docs queries
+**Structure:**
+- architecture/ - System design docs
+- api/ - API documentation  
+- development/ - Dev setup and guidelines
+- user-guides/ - End user documentation
+
+## Quick Commands
+
+### Essential Keyboard Shortcuts
+- **Ctrl+K / Cmd+K:** Inline edit selected code
+- **Ctrl+I / Cmd+I:** Open Composer for multi-file editing
+- **Ctrl+L / Cmd+L:** Focus on chat panel
+- **Tab:** Accept autocomplete suggestion
+
+### Useful @ Mentions
+- **@filename:** Reference specific file
+- **@foldername:** Reference entire folder  
+- **@codebase:** Query entire project
+- **@docs:** Reference project documentation
+- **@web:** Search web for information
+
+### Effective Prompts
+- Be specific about requirements
+- Include context and constraints  
+- Mention frameworks and patterns to use
+- Ask for complete implementations with error handling
+- Request unit tests for new code
+
+## Troubleshooting
+
+### AI Not Understanding Context
+- Check .cursorignore isn't excluding too much
+- Ensure relevant files are in project scope
+- Add documentation to docs/ folder
+- Use specific file mentions (@filename)
+
+### Performance Issues  
+- Review .cursorignore exclusions
+- Limit large binary files in project
+- Break up very large codebases
+- Use specific queries instead of broad @codebase
+
+### Inconsistent Code Generation
+- Add or update .cursor-rules
+- Provide examples of preferred patterns
+- Be more specific in prompts
+- Use project-specific terminology</div>
+        </div>
+
+        <div class="config-section">
+            <h2>10. Training Checklist</h2>
+            
+            <div class="tips">
+                <h3>Pre-Training Setup</h3>
+                <ul>
+                    <li>✓ Create sample project with all configuration files</li>
+                    <li>✓ Test all demo scenarios and prompts</li>  
+                    <li>✓ Prepare before/after code examples</li>
+                    <li>✓ Set up documentation structure</li>
+                    <li>✓ Create troubleshooting scenarios</li>
+                </ul>
+                
+                <h3>During Training</h3>
+                <ul>
+                    <li>✓ Show impact of each configuration file</li>
+                    <li>✓ Demonstrate @docs queries with real documentation</li>
+                    <li>✓ Let participants modify rules and see changes</li>
+                    <li>✓ Address common configuration issues</li>
+                    <li>✓ Encourage experimentation with their own projects</li>
+                </ul>
+                
+                <h3>Post-Training</h3>
+                <ul>
+                    <li>✓ Provide complete configuration file templates</li>
+                    <li>✓ Share documentation structure examples</li>
+                    <li>✓ Create team-specific rule templates</li>
+                    <li>✓ Set up follow-up sessions for advanced topics</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

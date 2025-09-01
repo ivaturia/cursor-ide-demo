@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursor IDE C# Demo Project - Complete Guide</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+            background: #f8fafc;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #1a202c;
+            text-align: center;
+            border-bottom: 3px solid #7c3aed;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #7c3aed;
+            border-left: 4px solid #7c3aed;
+            padding-left: 20px;
+            margin-top: 40px;
+        }
+        h3 {
+            color: #2d3748;
+            margin-top: 30px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+        h4 {
+            color: #4a5568;
+            margin-top: 25px;
+        }
+        .project-structure {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 14px;
+        }
+        .demo-section {
+            background: #f0fff4;
+            border: 1px solid #68d391;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+        .feature-demo {
+            background: #edf2f7;
+            border-left: 4px solid #4299e1;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .exercise-box {
+            background: #fff5f5;
+            border: 2px solid #fc8181;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        .prompt-example {
+            background: #fef5e7;
+            border-left: 4px solid #ed8936;
+            padding: 15px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .highlight {
+            background: #fef5e7;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .step {
+            background: #e6fffa;
+            border: 1px solid #4fd1c7;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .warning {
+            background: #fff5f5;
+            border-left: 4px solid #f56565;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .tips {
+            background: #f0f9ff;
+            border-left: 4px solid #0ea5e9;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .toc {
+            background: #f0fff4;
+            border: 1px solid #68d391;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .toc li {
+            padding: 5px 0;
+        }
+        .toc a {
+            color: #38a169;
+            text-decoration: none;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cursor IDE C# Demo Project - Complete Training Guide</h1>
+        
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#project-setup">1. Project Setup & Structure</a></li>
+                <li><a href="#tab-completion-demo">2. Tab Completion Demonstrations</a></li>
+                <li><a href="#inline-edit-demo">3. Ctrl+K Inline Edit Demonstrations</a></li>
+                <li><a href="#chat-demo">4. AI Chat Panel Demonstrations</a></li>
+                <li><a href="#mentions-demo">5. @ Mentions Demonstrations</a></li>
+                <li><a href="#composer-demo">6. Composer Multi-file Demonstrations</a></li>
+                <li><a href="#terminal-demo">7. Terminal Integration Demonstrations</a></li>
+                <li><a href="#advanced-scenarios">8. Advanced Real-world Scenarios</a></li>
+                <li><a href="#training-flow">9. Recommended Training Flow</a></li>
+            </ul>
+        </div>
+
+        <div class="demo-section" id="project-setup">
+            <h2>1. Project Setup & Structure</h2>
+            
+            <h3>Create the Demo Project</h3>
+            <div class="step">
+                <p><strong>Step 1:</strong> Create a new C# console application</p>
+                <div class="code-block">dotnet new console -n TaskManagerDemo
+cd TaskManagerDemo
+dotnet add package Newtonsoft.Json
+dotnet add package Microsoft.Extensions.DependencyInjection
+dotnet add package Microsoft.Extensions.Logging</div>
+            </div>
+            
+            <h3>Project Structure to Build</h3>
+            <div class="project-structure">TaskManagerDemo/
+├── Models/
+│   ├── Task.cs
+│   ├── User.cs
+│   └── Project.cs
+├── Services/
+│   ├── ITaskService.cs
+│   ├── TaskService.cs
+│   ├── INotificationService.cs
+│   └── NotificationService.cs
+├── Data/
+│   ├── IRepository.cs
+│   ├── TaskRepository.cs
+│   └── tasks.json
+├── Utils/
+│   ├── DateHelper.cs
+│   ├── ValidationHelper.cs
+│   └── StringExtensions.cs
+├── Tests/
+│   ├── TaskServiceTests.cs
+│   └── ValidationTests.cs
+├── Program.cs
+└── README.md</div>
+            
+            <div class="tips">
+                <h4>Training Tip:</h4>
+                <p>Start with just Program.cs and build the structure using Cursor features. This shows the power of AI-assisted development from the ground up.</p>
+            </div>
+        </div>
+
+        <div class="demo-section" id="tab-completion-demo">
+            <h2>2. Tab Completion Demonstrations</h2>
+            
+            <div class="feature-demo">
+                <h3>Demo 1: Model Creation with Auto-completion</h3>
+                <p><strong>Scenario:</strong> Create a Task model class</p>
+                
+                <div class="step">
+                    <p><strong>What to do:</strong></p>
+                    <ol>
+                        <li>Create <code>Models/Task.cs</code></li>
+                        <li>Start typing: <code>public class Task</code></li>
+                        <li>Press Enter and start typing: <code>public int</code></li>
+                        <li>Watch Cursor suggest property patterns</li>
+                    </ol>
+                </div>
+                
+                <div class="prompt-example">
+                    <p><strong>Expected Auto-completion:</strong> When you type <code>public int</code>, Cursor should suggest <code>Id { get; set; }</code></p>
+                </div>
+                
+                <div class="code-block">// Expected result after using tab completion
+public class Task
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public DateTime CreatedDate { get; set; }
+    public DateTime DueDate { get; set; }
+    public bool IsCompleted { get; set; }
+    public Priority Priority { get; set; }
+    public int UserId { get; set; }
+}</div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 2: Constructor Pattern Recognition</h3>
+                <p><strong>Scenario:</strong> Add constructor to Task class</p>
+                
+                <div class="step">
+                    <p><strong>What to do:</strong></p>
+                    <ol>
+                        <li>After the properties, type: <code>public Task(</code></li>
+                        <li>Watch Cursor suggest constructor parameters based on properties</li>
+                        <li>Accept the suggestion and see the constructor body completion</li>
+                    </ol>
+                </div>
+                
+                <div class="code-block">// Cursor should suggest something like:
+public Task(string title, string description, DateTime dueDate)
+{
+    Title = title;
+    Description = description;
+    DueDate = dueDate;
+    CreatedDate = DateTime.Now;
+    IsCompleted = false;
+}</div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 3: Method Implementation Suggestions</h3>
+                <p><strong>Scenario:</strong> Create service class methods</p>
+                
+                <div class="step">
+                    <p><strong>What to do:</strong></p>
+                    <ol>
+                        <li>Create <code>Services/TaskService.cs</code></li>
+                        <li>Type: <code>public async Task&lt;List&lt;Task&gt;&gt; GetTasksByUser</code></li>
+                        <li>Watch Cursor complete the method signature and suggest implementation</li>
+                    </ol>
+                </div>
+                
+                <div class="code-block">// Start typing this...
+public async Task&lt;List&lt;Task&gt;&gt; GetTasksByUser
+
+// Cursor should suggest:
+public async Task&lt;List&lt;Task&gt;&gt; GetTasksByUserId(int userId)
+{
+    // Implementation suggestion will appear here
+    return await _repository.GetTasksByUserIdAsync(userId);
+}</div>
+            </div>
+            
+            <div class="exercise-box">
+                <h4>Hands-on Exercise:</h4>
+                <p>Have participants create the User.cs and Project.cs models using only tab completion. See how much Cursor can infer from naming patterns and context.</p>
+            </div>
+        </div>
+
+        <div class="demo-section" id="inline-edit-demo">
+            <h2>3. Ctrl+K Inline Edit Demonstrations</h2>
+            
+            <div class="feature-demo">
+                <h3>Demo 1: Adding Validation to Existing Code</h3>
+                <p><strong>Scenario:</strong> Enhance the Task model with data annotations</p>
+                
+                <div class="step">
+                    <p><strong>What to do:</strong></p>
+                    <ol>
+                        <li>Select the entire Task class</li>
+                        <li>Press Ctrl+K (or Cmd+K)</li>
+                        <li>Type: "Add data validation attributes to all properties"</li>
+                        <li>Review and accept the changes</li>
+                    </ol>
+                </div>
+                
+                <div class="prompt-example">
+                    <strong>Prompt to use:</strong> "Add data validation attributes to all properties - Title and Description should be required, Title max 100 chars, Description max 500 chars"
+                </div>
+                
+                <div class="code-block">// Before (simple properties)
+public string Title { get; set; } = string.Empty;
+public string Description { get; set; } = string.Empty;
+
+// After Ctrl+K transformation
+[Required]
+[StringLength(100)]
+public string Title { get; set; } = string.Empty;
+
+[Required]
+[StringLength(500)]
+public string Description { get; set; } = string.Empty;</div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 2: Refactoring Methods</h3>
+                <p><strong>Scenario:</strong> Break down a complex method</p>
+                
+                <div class="step">
+                    <p><strong>Setup:</strong> First create a complex method (you can paste this):</p>
+                    <div class="code-block">public async Task&lt;bool&gt; CreateTaskWithNotification(string title, string description, DateTime dueDate, int userId)
+{
+    // Validate input
+    if (string.IsNullOrEmpty(title)) return false;
+    if (dueDate &lt; DateTime.Now) return false;
+    if (userId &lt;= 0) return false;
+    
+    // Create task
+    var task = new Task
+    {
+        Title = title,
+        Description = description,
+        DueDate = dueDate,
+        UserId = userId,
+        CreatedDate = DateTime.Now
+    };
+    
+    // Save to database
+    var result = await _repository.AddAsync(task);
+    
+    // Send notification
+    await _notificationService.SendTaskCreatedNotification(userId, task);
+    
+    return result != null;
+}</div>
+                </div>
+                
+                <div class="step">
+                    <p><strong>What to do:</strong></p>
+                    <ol>
+                        <li>Select the entire method</li>
+                        <li>Press Ctrl+K</li>
+                        <li>Type: "Break this method into smaller, more focused methods"</li>
+                    </ol>
+                </div>
+                
+                <div class="prompt-example">
+                    <strong>Expected result:</strong> Cursor should create separate validation, creation, and notification methods.
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 3: Adding Error Handling</h3>
+                <p><strong>Scenario:</strong> Add comprehensive error handling to a service method</p>
+                
+                <div class="step">
+                    <p><strong>What to do:</strong></p>
+                    <ol>
+                        <li>Select a basic service method</li>
+                        <li>Press Ctrl+K</li>
+                        <li>Type: "Add comprehensive error handling with logging and custom exceptions"</li>
+                    </ol>
+                </div>
+                
+                <div class="prompt-example">
+                    <strong>Prompt:</strong> "Add try-catch blocks, log errors using ILogger, and throw custom exceptions for different error scenarios"
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 4: Converting to Different Patterns</h3>
+                <p><strong>Scenario:</strong> Convert synchronous code to async</p>
+                
+                <div class="step">
+                    <p><strong>Setup:</strong> Create a synchronous repository method</p>
+                    <div class="code-block">public List&lt;Task&gt; GetAllTasks()
+{
+    var json = File.ReadAllText("tasks.json");
+    return JsonConvert.DeserializeObject&lt;List&lt;Task&gt;&gt;(json) ?? new List&lt;Task&gt;();
+}</div>
+                </div>
+                
+                <div class="step">
+                    <p><strong>What to do:</strong></p>
+                    <ol>
+                        <li>Select the method</li>
+                        <li>Press Ctrl+K</li>
+                        <li>Type: "Convert this to async/await pattern"</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="exercise-box">
+                <h4>Hands-on Exercise:</h4>
+                <p>Give participants a basic CRUD service with minimal error handling. Have them use Ctrl+K to:</p>
+                <ul>
+                    <li>Add input validation</li>
+                    <li>Add error handling</li>
+                    <li>Add logging</li>
+                    <li>Convert to async patterns</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="demo-section" id="chat-demo">
+            <h2>4. AI Chat Panel Demonstrations</h2>
+            
+            <div class="feature-demo">
+                <h3>Demo 1: Architecture Planning</h3>
+                <p><strong>Scenario:</strong> Plan the overall application architecture</p>
+                
+                <div class="prompt-example">
+                    <strong>Chat Prompt:</strong> "I'm building a task management system in C#. I need to handle tasks, users, projects, and notifications. What's the best architecture pattern to use? Should I use Repository pattern, CQRS, or something else? Consider that this might scale to handle thousands of users."
+                </div>
+                
+                <div class="step">
+                    <p><strong>What to show:</strong></p>
+                    <ul>
+                        <li>How Chat provides architectural recommendations</li>
+                        <li>Follow-up questions about specific patterns</li>
+                        <li>Code examples for implementation</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 2: Code Review and Optimization</h3>
+                <p><strong>Scenario:</strong> Get feedback on existing code</p>
+                
+                <div class="step">
+                    <p><strong>What to do:</strong></p>
+                    <ol>
+                        <li>Paste a service class into the chat</li>
+                        <li>Ask: "Review this code for best practices, performance issues, and potential bugs"</li>
+                        <li>Show how to implement suggested improvements</li>
+                    </ol>
+                </div>
+                
+                <div class="code-block">// Example code to paste for review
+public class TaskService
+{
+    private List&lt;Task&gt; _tasks = new List&lt;Task&gt;();
+    
+    public Task GetTask(int id)
+    {
+        foreach(var task in _tasks)
+        {
+            if(task.Id == id)
+                return task;
+        }
+        return null;
+    }
+    
+    public void AddTask(Task task)
+    {
+        task.Id = _tasks.Count + 1;
+        _tasks.Add(task);
+    }
+}</div>
+                
+                <div class="prompt-example">
+                    <strong>Chat Prompt:</strong> "Review this TaskService class. What are the issues and how can I improve it for production use?"
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 3: Learning and Explanation</h3>
+                <p><strong>Scenario:</strong> Understand complex C# concepts</p>
+                
+                <div class="prompt-example">
+                    <strong>Example Prompts to try:</strong>
+                    <ul>
+                        <li>"Explain the difference between IEnumerable, ICollection, and IList in C# with examples"</li>
+                        <li>"Show me different ways to implement async/await error handling in C#"</li>
+                        <li>"What are the best practices for dependency injection in .NET Core?"</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <p><strong>Show how Chat:</strong></p>
+                    <ul>
+                        <li>Provides detailed explanations</li>
+                        <li>Gives practical code examples</li>
+                        <li>Suggests best practices</li>
+                        <li>Can generate code directly into your project</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 4: Debugging Help</h3>
+                <p><strong>Scenario:</strong> Debug a complex issue</p>
+                
+                <div class="step">
+                    <p><strong>Setup:</strong> Create code with a subtle bug</p>
+                    <div class="code-block">public async Task&lt;List&lt;Task&gt;&gt; GetTasksDueTodayAsync()
+{
+    var today = DateTime.Now.Date;
+    var tasks = await GetAllTasksAsync();
+    
+    return tasks.Where(t => t.DueDate.Date == today && !t.IsCompleted).ToList();
+}</div>
+                </div>
+                
+                <div class="prompt-example">
+                    <strong>Chat Prompt:</strong> "This method is supposed to get tasks due today, but it's returning tasks from yesterday too. Can you help me debug this?"
+                </div>
+                
+                <div class="step">
+                    <p><strong>Show how Chat:</strong></p>
+                    <ul>
+                        <li>Analyzes the code for potential issues</li>
+                        <li>Explains the problem (DateTime comparison issues)</li>
+                        <li>Provides corrected code</li>
+                        <li>Suggests additional improvements</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="exercise-box">
+                <h4>Hands-on Exercise:</h4>
+                <p>Have participants use Chat to:</p>
+                <ol>
+                    <li>Plan a new feature (like task categories or due date reminders)</li>
+                    <li>Get code review for a method they wrote</li>
+                    <li>Debug a deliberately introduced bug</li>
+                    <li>Learn about a C# concept they're not familiar with</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="demo-section" id="mentions-demo">
+            <h2>5. @ Mentions Demonstrations</h2>
+            
+            <div class="feature-demo">
+                <h3>Demo 1: File-Specific Questions</h3>
+                <p><strong>Scenario:</strong> Get help with a specific file</p>
+                
+                <div class="prompt-example">
+                    <strong>Chat Prompts to try:</strong>
+                    <ul>
+                        <li>"@Task.cs How can I add a method to calculate if this task is overdue?"</li>
+                        <li>"@TaskService.cs What validation should I add to the CreateTask method?"</li>
+                        <li>"@Program.cs How can I set up dependency injection for my services?"</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <p><strong>Show how:</strong></p>
+                    <ul>
+                        <li>Cursor understands the specific file context</li>
+                        <li>Provides targeted suggestions based on existing code</li>
+                        <li>Can modify the referenced file directly</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 2: Cross-File Analysis</h3>
+                <p><strong>Scenario:</strong> Analyze relationships between files</p>
+                
+                <div class="prompt-example">
+                    <strong>Chat Prompts:</strong>
+                    <ul>
+                        <li>"@Models @Services How can I better organize the dependencies between these folders?"</li>
+                        <li>"@TaskService.cs @TaskRepository.cs Are these two classes properly decoupled?"</li>
+                        <li>"@Models What interfaces should I create to make these models more testable?"</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 3: Codebase-Wide Questions</h3>
+                <p><strong>Scenario:</strong> Get insights about the entire project</p>
+                
+                <div class="prompt-example">
+                    <strong>Chat Prompts:</strong>
+                    <ul>
+                        <li>"@codebase What design patterns are being used in this project?"</li>
+                        <li>"@codebase What would be the best way to add user authentication to this system?"</li>
+                        <li>"@codebase Are there any potential performance issues in the current code?"</li>
+                        <li>"@codebase How can I make this code more unit testable?"</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <p><strong>Show how @codebase:</strong></p>
+                    <ul>
+                        <li>Analyzes the entire project structure</li>
+                        <li>Identifies patterns and inconsistencies</li>
+                        <li>Provides architectural recommendations</li>
+                        <li>Suggests refactoring opportunities</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 4: Documentation References</h3>
+                <p><strong>Scenario:</strong> Reference external documentation</p>
+                
+                <div class="prompt-example">
+                    <strong>Chat Prompts (if @docs is available):</strong>
+                    <ul>
+                        <li>"@docs .NET Core How should I configure logging in Program.cs?"</li>
+                        <li>"@docs Entity Framework What's the best way to handle migrations in production?"</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <p><strong>Alternative - Web Search:</strong></p>
+                    <ul>
+                        <li>"@web What are the latest C# 12 features I should consider using?"</li>
+                        <li>"@web Best practices for .NET 8 dependency injection"</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="exercise-box">
+                <h4>Hands-on Exercise:</h4>
+                <p>Have participants practice:</p>
+                <ol>
+                    <li>Use @filename to ask specific questions about their models</li>
+                    <li>Use @foldername to analyze service organization</li>
+                    <li>Use @codebase to get overall architecture feedback</li>
+                    <li>Use @web to research best practices for their specific use case</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="demo-section" id="composer-demo">
+            <h2>6. Composer Multi-file Demonstrations</h2>
+            
+            <div class="feature-demo">
+                <h3>Demo 1: Complete Feature Implementation</h3>
+                <p><strong>Scenario:</strong> Add user authentication system</p>
+                
+                <div class="step">
+                    <p><strong>How to access Composer:</strong></p>
+                    <ol>
+                        <li>Press Ctrl+I (or Cmd+I)</li>
+                        <li>Or use Command Palette → "Cursor: Open Composer"</li>
+                    </ol>
+                </div>
+                
+                <div class="prompt-example">
+                    <strong>Composer Prompt:</strong> "Add a complete user authentication system to this C# console application. Include:
+- User model with email, password hash, roles
+- IAuthService interface and implementation
+- Password hashing utilities
+- Login/register methods
+- JWT token generation (add required NuGet package)
+- Update Program.cs to demonstrate the auth flow
+- Add unit tests for the auth service"
+                </div>
+                
+                <div class="step">
+                    <p><strong>Show how Composer:</strong></p>
+                    <ul>
+                        <li>Creates multiple files simultaneously</li>
+                        <li>Updates existing files (like Program.cs)</li>
+                        <li>Adds NuGet package references</li>
+                        <li>Maintains consistency across files</li>
+                        <li>Provides a unified preview of all changes</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 2: Test Suite Generation</h3>
+                <p><strong>Scenario:</strong> Create comprehensive tests</p>
+                
+                <div class="prompt-example">
+                    <strong>Composer Prompt:</strong> "Generate a complete test suite for this task management system. Include:
+- Unit tests for all service classes
+- Integration tests for the repository layer
+- Test data builders/factories
+- Mock setups for dependencies
+- Use xUnit, Moq, and FluentAssertions
+- Add the necessary test project and NuGet packages"
+                </div>
+                
+                <div class="step">
+                    <p><strong>Expected files created:</strong></p>
+                    <ul>
+                        <li>TaskManagerDemo.Tests project</li>
+                        <li>Multiple test classes</li>
+                        <li>Test utilities and builders</li>
+                        <li>Updated solution file</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 3: Architecture Refactoring</h3>
+                <p><strong>Scenario:</strong> Restructure project to use Clean Architecture</p>
+                
+                <div class="prompt-example">
+                    <strong>Composer Prompt:</strong> "Refactor this project to follow Clean Architecture principles:
+- Create separate projects for Domain, Application, Infrastructure, and Presentation layers
+- Move models to Domain layer
+- Create application services with interfaces
+- Implement repository pattern in Infrastructure
+- Update all using statements and references
+- Create proper dependency injection setup"
+                </div>
+                
+                <div class="step">
+                    <p><strong>Show the power of:</strong></p>
+                    <ul>
+                        <li>Large-scale refactoring</li>
+                        <li>Multi-project changes</li>
+                        <li>Dependency updates</li>
+                        <li>File organization</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 4: API Layer Addition</h3>
+                <p><strong>Scenario:</strong> Convert console app to Web API</p>
+                
+                <div class="prompt-example">
+                    <strong>Composer Prompt:</strong> "Convert this console application to a Web API:
+- Create new ASP.NET Core Web API project
+- Add controllers for Task, User, and Project entities
+- Implement proper REST endpoints with HTTP verbs
+- Add Swagger documentation
+- Configure dependency injection in Startup
+- Add proper error handling middleware
+- Include data transfer objects (DTOs)
+- Migrate existing business logic to the API"
+                </div>
+            </div>
+            
+            <div class="exercise-box">
+                <h4>Hands-on Exercise:</h4>
+                <p>Have participants use Composer to:</p>
+                <ol>
+                    <li>Add a complete logging system (ILogger, Serilog, configuration)</li>
+                    <li>Create a data access layer with Entity Framework</li>
+                    <li>Add a caching layer with Redis integration</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="demo-section" id="terminal-demo">
+            <h2>7. Terminal Integration Demonstrations</h2>
+            
+            <div class="feature-demo">
+                <h3>Demo 1: Project Setup Commands</h3>
+                <p><strong>Scenario:</strong> Setting up the development environment</p>
+                
+                <div class="prompt-example">
+                    <strong>Terminal AI Prompts to try:</strong>
+                    <ul>
+                        <li>"Create a new .NET 8 console application with Entity Framework and xUnit testing"</li>
+                        <li>"Add the necessary NuGet packages for JSON serialization, logging, and dependency injection"</li>
+                        <li>"Set up Git repository with appropriate .gitignore for .NET projects"</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <p><strong>Show how Terminal AI:</strong></p>
+                    <ul>
+                        <li>Suggests the correct dotnet CLI commands</li>
+                        <li>Provides package installation commands</li>
+                        <li>Explains what each command does</li>
+                        <li>Offers alternative approaches</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 2: Build and Test Automation</h3>
+                <p><strong>Scenario:</strong> Setting up build scripts and CI/CD</p>
+                
+                <div class="prompt-example">
+                    <strong>Terminal AI Prompts:</strong>
+                    <ul>
+                        <li>"Create a PowerShell script that builds the project, runs tests, and generates coverage reports"</li>
+                        <li>"Help me set up a GitHub Actions workflow for continuous integration"</li>
+                        <li>"What commands do I need to publish this application for different platforms?"</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <p><strong>Expected outputs:</strong></p>
+                    <div class="code-block"># Example PowerShell script generation
+dotnet clean
+dotnet restore
+dotnet build --configuration Release
+dotnet test --collect:"XPlat Code Coverage"
+dotnet publish --configuration Release --output ./publish</div>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 3: Debugging and Troubleshooting</h3>
+                <p><strong>Scenario:</strong> Fixing build errors and runtime issues</p>
+                
+                <div class="step">
+                    <p><strong>Create a build error:</strong></p>
+                    <ol>
+                        <li>Add a reference to a non-existent package</li>
+                        <li>Run dotnet build and get an error</li>
+                        <li>Copy the error message to Terminal AI</li>
+                    </ol>
+                </div>
+                
+                <div class="prompt-example">
+                    <strong>Example error to paste:</strong>
+                    "error NU1101: Unable to find package SomeNonExistentPackage"
+                </div>
+                
+                <div class="step">
+                    <p><strong>Show how Terminal AI:</strong></p>
+                    <ul>
+                        <li>Explains the error</li>
+                        <li>Suggests solutions</li>
+                        <li>Provides commands to fix the issue</li>
+                        <li>Offers preventive measures</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Demo 4: Performance Analysis</h3>
+                <p><strong>Scenario:</strong> Analyzing application performance</p>
+                
+                <div class="prompt-example">
+                    <strong>Terminal AI Prompts:</strong>
+                    <ul>
+                        <li>"How can I profile memory usage in my .NET application?"</li>
+                        <li>"What tools should I use to analyze CPU performance in C#?"</li>
+                        <li>"Help me set up benchmarking for my service methods"</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <p><strong>Expected guidance:</strong></p>
+                    <ul>
+                        <li>dotnet-trace commands</li>
+                        <li>BenchmarkDotNet setup</li>
+                        <li>Memory profiling tools</li>
+                        <li>Performance counters</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="exercise-box">
+                <h4>Hands-on Exercise:</h4>
+                <p>Have participants use Terminal AI to:</p>
+                <ol>
+                    <li>Set up a complete project with all dependencies</li>
+                    <li>Create build and deployment scripts</li>
+                    <li>Debug a common .NET error (package version conflicts)</li>
+                    <li>Set up code coverage reporting</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="demo-section" id="advanced-scenarios">
+            <h2>8. Advanced Real-world Scenarios</h2>
+            
+            <div class="feature-demo">
+                <h3>Scenario 1: Legacy Code Modernization</h3>
+                <p><strong>Context:</strong> You have old .NET Framework code that needs upgrading</p>
+                
+                <div class="step">
+                    <p><strong>Setup:</strong> Create some "legacy" code</p>
+                    <div class="code-block">// Legacy-style code to modernize
+public class LegacyTaskManager
+{
+    private ArrayList tasks = new ArrayList();
+    
+    public void AddTask(string title, string desc)
+    {
+        Hashtable task = new Hashtable();
+        task["id"] = tasks.Count + 1;
+        task["title"] = title;
+        task["description"] = desc;
+        task["created"] = DateTime.Now.ToString();
+        tasks.Add(task);
+    }
+    
+    public ArrayList GetAllTasks()
+    {
+        return tasks;
+    }
+    
+    public Hashtable FindTask(int id)
+    {
+        foreach(Hashtable task in tasks)
+        {
+            if((int)task["id"] == id)
+                return task;
+        }
+        return null;
+    }
+}</div>
+                </div>
+                
+                <div class="step">
+                    <p><strong>Demonstrate using multiple Cursor features:</strong></p>
+                    <ol>
+                        <li><strong>Chat Analysis:</strong> "@codebase Analyze this legacy code and suggest modernization strategies"</li>
+                        <li><strong>Ctrl+K Refactoring:</strong> Select the class and ask to "modernize this to use generics, LINQ, and proper C# patterns"</li>
+                        <li><strong>Composer Implementation:</strong> "Create a complete modern version with interfaces, dependency injection, async methods, and unit tests"</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Scenario 2: Performance Optimization</h3>
+                <p><strong>Context:</strong> Optimize a slow method for better performance</p>
+                
+                <div class="step">
+                    <p><strong>Setup:</strong> Create inefficient code</p>
+                    <div class="code-block">public List&lt;TaskSummary&gt; GetTaskSummaryReport()
+{
+    var report = new List&lt;TaskSummary&gt;();
+    var allTasks = GetAllTasks(); // Assume this is expensive
+    
+    foreach(var user in GetAllUsers()) // Another expensive call
+    {
+        var userTasks = new List&lt;Task&gt;();
+        foreach(var task in allTasks)
+        {
+            if(task.UserId == user.Id)
+            {
+                userTasks.Add(task);
+            }
+        }
+        
+        var completedCount = 0;
+        var pendingCount = 0;
+        foreach(var task in userTasks)
+        {
+            if(task.IsCompleted)
+                completedCount++;
+            else
+                pendingCount++;
+        }
+        
+        report.Add(new TaskSummary
+        {
+            UserId = user.Id,
+            UserName = GetUserName(user.Id), // Another database call
+            CompletedTasks = completedCount,
+            PendingTasks = pendingCount
+        });
+    }
+    
+    return report;
+}</div>
+                </div>
+                
+                <div class="step">
+                    <p><strong>Optimization workflow:</strong></p>
+                    <ol>
+                        <li><strong>Chat Review:</strong> "Analyze this method for performance issues and suggest optimizations"</li>
+                        <li><strong>Ctrl+K Optimization:</strong> "Optimize this method to reduce database calls and improve performance using LINQ and efficient data structures"</li>
+                        <li><strong>Tab Completion:</strong> Let Cursor suggest optimized LINQ queries</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Scenario 3: Adding Enterprise Features</h3>
+                <p><strong>Context:</strong> Scale up for enterprise use</p>
+                
+                <div class="prompt-example">
+                    <strong>Composer Prompt:</strong> "Transform this simple task manager into an enterprise-ready application with:
+- Multi-tenancy support
+- Role-based authorization
+- Audit logging
+- Rate limiting
+- Health checks
+- Monitoring and metrics
+- Configuration management
+- Docker containerization
+- Database migrations with Entity Framework"
+                </div>
+                
+                <div class="step">
+                    <p><strong>Show how this creates:</strong></p>
+                    <ul>
+                        <li>Advanced authentication/authorization</li>
+                        <li>Middleware components</li>
+                        <li>Configuration files</li>
+                        <li>Docker and deployment files</li>
+                        <li>Monitoring setup</li>
+                        <li>Database schema and migrations</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Scenario 4: Integration with External Services</h3>
+                <p><strong>Context:</strong> Add third-party integrations</p>
+                
+                <div class="step">
+                    <p><strong>Use Chat for planning:</strong></p>
+                    <div class="prompt-example">
+                        "I need to integrate my task manager with:
+- Email notifications via SendGrid
+- Slack notifications for team updates
+- Google Calendar for due date syncing
+- External REST API for user data
+What's the best architecture for handling these integrations?"
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <p><strong>Use Composer for implementation:</strong></p>
+                    <div class="prompt-example">
+                        "Implement the integration architecture we discussed:
+- Create abstracted service interfaces for each external service
+- Implement HTTP clients with proper error handling and retries
+- Add configuration for API keys and endpoints
+- Create integration tests with mocked external services
+- Add circuit breaker pattern for resilience"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section" id="training-flow">
+            <h2>9. Recommended Training Flow</h2>
+            
+            <div class="step">
+                <h3>Phase 1: Setup and Basic Features (20 minutes)</h3>
+                <ol>
+                    <li><strong>Project Creation (5 min):</strong>
+                        <ul>
+                            <li>Create the basic console app structure</li>
+                            <li>Show tab completion for basic model creation</li>
+                        </ul>
+                    </li>
+                    <li><strong>Tab Completion Demo (8 min):</strong>
+                        <ul>
+                            <li>Create Task, User, Project models using autocomplete</li>
+                            <li>Show pattern recognition with multiple similar methods</li>
+                        </ul>
+                    </li>
+                    <li><strong>Ctrl+K Introduction (7 min):</strong>
+                        <ul>
+                            <li>Add validation to existing models</li>
+                            <li>Refactor a basic method</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+            
+            <div class="step">
+                <h3>Phase 2: Intermediate Features (25 minutes)</h3>
+                <ol>
+                    <li><strong>AI Chat Deep Dive (12 min):</strong>
+                        <ul>
+                            <li>Architecture planning conversation</li>
+                            <li>Code review and debugging help</li>
+                            <li>Learning/explanation examples</li>
+                        </ul>
+                    </li>
+                    <li><strong>@ Mentions Practice (8 min):</strong>
+                        <ul>
+                            <li>File-specific questions</li>
+                            <li>Cross-file analysis</li>
+                            <li>@codebase insights</li>
+                        </ul>
+                    </li>
+                    <li><strong>Terminal Integration (5 min):</strong>
+                        <ul>
+                            <li>Package management</li>
+                            <li>Build script creation</li>
+                            <li>Error troubleshooting</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+            
+            <div class="step">
+                <h3>Phase 3: Advanced Features (20 minutes)</h3>
+                <ol>
+                    <li><strong>Composer Demonstrations (15 min):</strong>
+                        <ul>
+                            <li>Authentication system implementation</li>
+                            <li>Test suite generation</li>
+                            <li>API conversion</li>
+                        </ul>
+                    </li>
+                    <li><strong>Real-world Scenario (5 min):</strong>
+                        <ul>
+                            <li>Choose one advanced scenario based on audience interest</li>
+                            <li>Show combining multiple features</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+            
+            <div class="step">
+                <h3>Phase 4: Hands-on Practice (20 minutes)</h3>
+                <ol>
+                    <li><strong>Individual Practice (15 min):</strong>
+                        <ul>
+                            <li>Participants work on their own projects</li>
+                            <li>Instructor provides individual guidance</li>
+                            <li>Encourage trying different features</li>
+                        </ul>
+                    </li>
+                    <li><strong>Q&A and Troubleshooting (5 min):</strong>
+                        <ul>
+                            <li>Address specific questions</li>
+                            <li>Common issues and solutions</li>
+                            <li>Best practices recap</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+            
+            <div class="warning">
+                <h4>Important Training Tips:</h4>
+                <ul>
+                    <li><strong>Start Simple:</strong> Begin with basic features that show immediate value</li>
+                    <li><strong>Use Real Code:</strong> Avoid toy examples; use realistic business scenarios</li>
+                    <li><strong>Encourage Experimentation:</strong> Let participants try features on their own code</li>
+                    <li><strong>Address Concerns:</strong> Be ready to discuss AI limitations and best practices</li>
+                    <li><strong>Show Workflow:</strong> Demonstrate how features work together, not in isolation</li>
+                </ul>
+            </div>
+            
+            <div class="tips">
+                <h4>Demo Preparation Checklist:</h4>
+                <ul>
+                    <li>✓ Have the basic project structure ready beforehand</li>
+                    <li>✓ Test all demo prompts in advance</li>
+                    <li>✓ Prepare fallback examples if AI responses vary</li>
+                    <li>✓ Have troubleshooting solutions ready</li>
+                    <li>✓ Prepare additional exercises for fast learners</li>
+                    <li>✓ Include time buffers for questions and technical issues</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>10. Additional Resources and Next Steps</h2>
+            
+            <div class="feature-demo">
+                <h3>Provide to Participants</h3>
+                <ul>
+                    <li>Complete demo project source code</li>
+                    <li>List of effective prompts for different scenarios</li>
+                    <li>Common troubleshooting guide</li>
+                    <li>Links to Cursor documentation and community</li>
+                    <li>Follow-up practice exercises</li>
+                </ul>
+            </div>
+            
+            <div class="feature-demo">
+                <h3>Encourage Continued Learning</h3>
+                <ul>
+                    <li>Start with small tasks in their daily work</li>
+                    <li>Join Cursor community for tips and tricks</li>
+                    <li>Experiment with different AI models for different use cases</li>
+                    <li>Share experiences and learnings with the team</li>
+                    <li>Gradually adopt more advanced features as confidence builds</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
